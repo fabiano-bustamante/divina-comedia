@@ -1,0 +1,620 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parch: #f5e6c8;
+    --parch-dark: #e8d5a3;
+    --ink: #1a0a00;
+    --ink-faded: #5c3d1e;
+    --gold: #b8860b;
+    --gold-light: #daa520;
+    --crimson: #8b0000;
+    --crimson-light: #c41230;
+    --border-decor: #8b6914;
+  }
+
+  #dc-root {
+    background: var(--parch);
+    color: var(--ink);
+    font-family: 'IM Fell English', Georgia, serif;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+    border: 3px double var(--border-decor);
+    border-radius: 4px;
+  }
+
+  .corner {
+    position: absolute;
+    width: 60px; height: 60px;
+    color: var(--gold);
+    font-size: 48px;
+    line-height: 1;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .corner.tl { top: 4px; left: 6px; }
+  .corner.tr { top: 4px; right: 6px; transform: scaleX(-1); }
+  .corner.bl { bottom: 4px; left: 6px; transform: scaleY(-1); }
+  .corner.br { bottom: 4px; right: 6px; transform: scale(-1); }
+
+  .section { display: none; padding: 40px 60px 60px; animation: fadeIn 0.6s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── INICIO ── */
+  #s-inicio { text-align: center; }
+  .title-fraktur {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 56px;
+    color: var(--crimson);
+    text-shadow: 2px 2px 0 var(--gold);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .subtitle-latin {
+    font-style: italic;
+    color: var(--ink-faded);
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .ornament {
+    color: var(--gold);
+    font-size: 24px;
+    margin: 8px 0;
+  }
+  .aviso-box {
+    background: var(--parch-dark);
+    border: 1px solid var(--border-decor);
+    border-radius: 2px;
+    padding: 20px 24px;
+    text-align: left;
+    margin: 20px 0 28px;
+    position: relative;
+  }
+  .aviso-title {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 22px;
+    color: var(--crimson);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .aviso-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-faded);
+  }
+  .aviso-box::before {
+    content: '❧';
+    position: absolute;
+    top: -14px; left: 50%; transform: translateX(-50%);
+    font-size: 24px;
+    color: var(--gold);
+    background: var(--parch-dark);
+    padding: 0 8px;
+  }
+
+  .btn-start {
+    background: var(--crimson);
+    color: var(--parch);
+    border: 2px solid var(--gold);
+    padding: 14px 40px;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 1px;
+  }
+  .btn-start:hover { background: var(--crimson-light); transform: scale(1.03); }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    margin-bottom: 28px;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--ink-faded);
+    font-style: italic;
+    text-align: right;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .progress-track {
+    background: var(--parch-dark);
+    border: 1px solid var(--border-decor);
+    height: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%);
+    transition: width 0.5s ease;
+  }
+
+  /* ── PREGUNTA ── */
+  .q-number {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .q-text {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 28px;
+    font-style: italic;
+    border-left: 3px solid var(--gold);
+    padding-left: 16px;
+  }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option-btn {
+    background: transparent;
+    border: 1px solid var(--border-decor);
+    border-radius: 2px;
+    padding: 14px 18px;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    line-height: 1.5;
+  }
+  .option-btn:hover {
+    background: var(--parch-dark);
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+  .option-btn .opt-letter {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 18px;
+    color: var(--crimson);
+    margin-right: 10px;
+  }
+  .option-btn.selected {
+    background: var(--parch-dark);
+    border-color: var(--crimson);
+    border-width: 2px;
+  }
+
+  /* ── RESULTADO ── */
+  #s-resultado { text-align: center; }
+  .result-realm {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 48px;
+    margin-bottom: 6px;
+  }
+  .realm-paraiso { color: #b8860b; }
+  .realm-purgatorio { color: #6b5a2a; }
+  .realm-infierno { color: #8b0000; }
+
+  .result-place {
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ink-faded);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .illustration {
+    margin: 20px auto;
+    width: 180px; height: 180px;
+  }
+  .result-desc {
+    background: var(--parch-dark);
+    border: 1px solid var(--border-decor);
+    padding: 20px 24px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink-faded);
+    font-style: italic;
+    border-radius: 2px;
+    margin: 20px 0 28px;
+    position: relative;
+  }
+  .result-desc::before {
+    content: '"';
+    font-size: 64px;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: -10px; left: 8px;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .score-badge {
+    display: inline-block;
+    background: var(--parch-dark);
+    border: 1px solid var(--border-decor);
+    border-radius: 2px;
+    padding: 6px 20px;
+    font-size: 13px;
+    color: var(--ink-faded);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .btn-reiniciar {
+    background: transparent;
+    color: var(--crimson);
+    border: 1px solid var(--crimson);
+    padding: 10px 28px;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-reiniciar:hover { background: var(--crimson); color: var(--parch); }
+
+  .hr-decor {
+    border: none;
+    border-top: 1px solid var(--border-decor);
+    margin: 20px 0;
+    position: relative;
+    text-align: center;
+  }
+  .hr-decor::after {
+    content: '✦';
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--parch);
+    color: var(--gold);
+    padding: 0 8px;
+    font-size: 14px;
+  }
+</style>
+
+<div id="dc-root">
+  <span class="corner tl">☩</span>
+  <span class="corner tr">☩</span>
+  <span class="corner bl">☩</span>
+  <span class="corner br">☩</span>
+
+  <!-- ══ INICIO ══ -->
+  <div id="s-inicio" class="section active">
+    <div class="title-fraktur">La Divina Comedia</div>
+    <div class="subtitle-latin">Encuesta del Alma · Anno Domini</div>
+    <div class="ornament">❧ ✦ ❧</div>
+
+    <div class="aviso-box">
+      <div class="aviso-title">Aviso importante</div>
+      <p>
+        Esta encuesta está inspirada en <em>La Divina Comedia</em> de Dante Alighieri y ha sido creada
+        con fines educativos, culturales y recreativos. El resultado que obtengas no debe interpretarse
+        como un juicio definitivo sobre tu personalidad, tus creencias o tus acciones reales.<br><br>
+        Responde con sinceridad y disfruta de la experiencia. Al finalizar, descubrirás qué destino —
+        <strong>Infierno, Purgatorio o Paraíso</strong> — se relaciona más con tus respuestas.
+      </p>
+    </div>
+
+    <button class="btn-start" onclick="startJourney()">✦ Comenzar viaje ✦</button>
+
+    <div style="margin-top:28px; font-size:12px; color:var(--ink-faded); font-style:italic; opacity:0.7;">
+      Nel mezzo del cammin di nostra vita...
+    </div>
+  </div>
+
+  <!-- ══ PREGUNTA ══ -->
+  <div id="s-pregunta" class="section">
+    <div class="progress-wrap">
+      <div class="progress-label" id="prog-label">Pregunta 1 de 10</div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:10%"></div></div>
+    </div>
+    <div class="q-number" id="q-num">Pregunta I</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="q-options"></div>
+    <div class="hr-decor" style="margin-top:32px;"></div>
+  </div>
+
+  <!-- ══ RESULTADO ══ -->
+  <div id="s-resultado" class="section">
+    <div class="ornament" style="font-size:32px;">✦</div>
+    <div class="result-realm" id="res-realm"></div>
+    <div class="result-place" id="res-place"></div>
+    <div class="illustration" id="res-illus"></div>
+    <div class="score-badge" id="res-score"></div>
+    <div class="result-desc" id="res-desc"></div>
+    <hr class="hr-decor">
+    <button class="btn-reiniciar" onclick="reiniciar()">↺ &nbsp;Volver a intentarlo</button>
+    <div style="margin-top:16px; font-size:12px; color:var(--ink-faded); font-style:italic; opacity:0.7;">
+      Lasciate ogne speranza, voi ch'intrate...
+    </div>
+  </div>
+</div>
+
+<script>
+const preguntas = [
+  {
+    texto: "Un amigo muy cercano ha cometido una falta grave.",
+    opciones: [
+      { letra: "A", texto: "Digo la verdad, aunque eso perjudique nuestra amistad.", pts: 2 },
+      { letra: "B", texto: "Lo defiendo aunque sé que está mal.", pts: -2 },
+      { letra: "C", texto: "Intento que reconozca su error y se corrija.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Obtienes un cargo importante que te da poder sobre otras personas.",
+    opciones: [
+      { letra: "A", texto: "Lo veo como una responsabilidad para servir a otros.", pts: 2 },
+      { letra: "B", texto: "Lo utilizo principalmente para mi beneficio.", pts: -2 },
+      { letra: "C", texto: "Intento equilibrar mis intereses con los de los demás.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Descubres un secreto que podría darte ventajas personales.",
+    opciones: [
+      { letra: "A", texto: "Actúo de la forma más justa para todos los involucrados.", pts: 2 },
+      { letra: "B", texto: "Lo utilizo sin importar las consecuencias.", pts: -2 },
+      { letra: "C", texto: "Evalúo si compartirlo o guardarlo según la situación.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Una persona que te hizo daño necesita ayuda.",
+    opciones: [
+      { letra: "A", texto: "La ayudo porque considero que es lo correcto.", pts: 2 },
+      { letra: "B", texto: "Me alegra verla sufrir.", pts: -2 },
+      { letra: "C", texto: "La ayudo solo si no me cuesta demasiado.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Tu mayor ambición en la vida sería...",
+    opciones: [
+      { letra: "A", texto: "Crecer como persona y contribuir al bien común.", pts: 2 },
+      { letra: "B", texto: "Ser admirado y superior a los demás.", pts: -2 },
+      { letra: "C", texto: "Alcanzar el éxito sin perder mis valores.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Si nadie pudiera descubrir tus acciones durante un día entero...",
+    opciones: [
+      { letra: "A", texto: "Actuaría igual que siempre.", pts: 2 },
+      { letra: "B", texto: "Haría cosas que normalmente no me atrevo a hacer.", pts: -2 },
+      { letra: "C", texto: "Algunas reglas dejarían de importarme.", pts: 1 }
+    ]
+  },
+  {
+    texto: "¿Qué opinas sobre quienes piensan diferente a ti?",
+    opciones: [
+      { letra: "A", texto: "Todos tienen algo que enseñar.", pts: 2 },
+      { letra: "B", texto: "Suelen estar equivocados y deberían cambiar.", pts: -2 },
+      { letra: "C", texto: "Algunas ideas merecen ser escuchadas.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Después de cometer un error grave...",
+    opciones: [
+      { letra: "A", texto: "Asumo completamente las consecuencias y reparo el daño.", pts: 2 },
+      { letra: "B", texto: "Busco justificarme.", pts: -2 },
+      { letra: "C", texto: "Siento remordimiento y trato de mejorar.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Si pudieras obtener riqueza ilimitada a cambio de perjudicar a desconocidos...",
+    opciones: [
+      { letra: "A", texto: "Lo rechazaría.", pts: 2 },
+      { letra: "B", texto: "Lo aceptaría.", pts: -2 },
+      { letra: "C", texto: "Dependería de cuánto daño causara.", pts: 1 }
+    ]
+  },
+  {
+    texto: "Al final de tu vida, ¿qué te gustaría que recordaran de ti?",
+    opciones: [
+      { letra: "A", texto: "Mi bondad y el bien que hice a otros.", pts: 2 },
+      { letra: "B", texto: "Mi poder y mis logros.", pts: -2 },
+      { letra: "C", texto: "Mis esfuerzos por superarme.", pts: 1 }
+    ]
+  }
+];
+
+const romanos = ["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+
+const paraiso = [
+  { lugar: "La Luna", desc: "Moradas de las almas de quienes no cumplieron completamente sus votos pero cuya virtud las eleva hacia la luz divina." },
+  { lugar: "Mercurio", desc: "Aquí residen las almas que obraron bien impulsadas por el deseo de honor y gloria, brillando con luz propia." },
+  { lugar: "Venus", desc: "El cielo de los amantes virtuosos, donde las almas danzan en círculos de fuego y amor celestial." },
+  { lugar: "El Sol", desc: "Morada de los sabios y teólogos, coronas de luz que iluminan la mente con la verdad eterna." },
+  { lugar: "Marte", desc: "El cielo de los guerreros de la fe, donde las almas forman una cruz luminosa de sacrificio y valor." },
+  { lugar: "Júpiter", desc: "El reino de los príncipes justos, donde las almas forman un águila de luz que proclama la justicia divina." },
+  { lugar: "Saturno", desc: "El cielo de los contemplativos y ascetas, almas que escalaron la dorada escalera hacia Dios." },
+  { lugar: "Las Estrellas Fijas", desc: "Aquí los grandes espíritus exhiben su fe, esperanza y caridad ante la mirada de los bienaventurados." },
+  { lugar: "El Primer Motor", desc: "El cielo cristalino que mueve todo el universo, donde el tiempo toca la eternidad." },
+  { lugar: "El Empíreo", desc: "La Rosa Celestial de la luz divina. Has alcanzado la morada suprema donde Dios resplandece en toda su gloria." }
+];
+
+const purgatorio = [
+  { lugar: "El Antepurgatorio", desc: "Umbral del monte sagrado, donde las almas tardías esperan antes de comenzar su purificación." },
+  { lugar: "La Soberbia", desc: "Primer cornisa: las almas cargan pesadas rocas para aprender la humildad que les faltó en vida." },
+  { lugar: "La Envidia", desc: "Segunda cornisa: los ojos cosidos con alambre de hierro, para aprender a alegrarse del bien ajeno." },
+  { lugar: "La Ira", desc: "Tercera cornisa: envueltos en humo oscuro, aprenden la serenidad y el perdón a través del sufrimiento." },
+  { lugar: "La Pereza", desc: "Cuarta cornisa: las almas corren sin cesar para compensar el tiempo y el amor que dejaron perder." },
+  { lugar: "La Avaricia", desc: "Quinta cornisa: postradas boca abajo, aprenden a desapegarse de los bienes que antes amaron tanto." },
+  { lugar: "La Gula", desc: "Sexta cornisa: entre frutas y aguas que no pueden alcanzar, aprenden el valor de la templanza." },
+  { lugar: "La Lujuria", desc: "Séptima cornisa: atravesando un muro de llamas purificadoras que queman los últimos restos del pecado." },
+  { lugar: "El Paraíso Terrenal", desc: "La cima del monte donde Matelda recoge flores y el río Leteo borra los pecados recordados." }
+];
+
+const infierno = [
+  { lugar: "El Limbo", desc: "Primer círculo: las almas virtuosas que no conocieron la fe reposan en melancolía sin tormento activo." },
+  { lugar: "La Lujuria", desc: "Segundo círculo: el viento eterno arrastra a los amantes que se dejaron llevar por la pasión sin freno." },
+  { lugar: "La Gula", desc: "Tercer círculo: lluvia helada y fango eterno para quienes solo vivieron para satisfacer sus apetitos." },
+  { lugar: "La Avaricia", desc: "Cuarto círculo: condenados a empujar eternas rocas unos contra otros por el peso de su codicia." },
+  { lugar: "La Ira", desc: "Quinto círculo: las almas iracundas se golpean en el pantano de la Estigia, atrapadas en su propio odio." },
+  { lugar: "La Herejía", desc: "Sexto círculo: sepultados en tumbas de fuego aquellos que negaron la inmortalidad del alma." },
+  { lugar: "La Violencia", desc: "Séptimo círculo: sumergidos en ríos de sangre hirviente, los violentos sufren su propio tipo de brutalidad." },
+  { lugar: "El Fraude", desc: "Octavo círculo: los engañadores habitan las Malebolge, fosas del mal donde cada trampa tiene su pena." },
+  { lugar: "La Traición", desc: "Noveno círculo: el lago helado de Cocito, donde Lucifer mismo muerde a los más grandes traidores." }
+];
+
+let currentQ = 0;
+let totalScore = 0;
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startJourney() {
+  currentQ = 0;
+  totalScore = 0;
+  renderQuestion();
+  show('s-pregunta');
+}
+
+function renderQuestion() {
+  const q = preguntas[currentQ];
+  document.getElementById('q-num').textContent = 'Pregunta ' + romanos[currentQ];
+  document.getElementById('q-text').textContent = q.texto;
+  document.getElementById('prog-label').textContent = 'Pregunta ' + (currentQ+1) + ' de ' + preguntas.length;
+  document.getElementById('prog-fill').style.width = ((currentQ+1)/preguntas.length*100) + '%';
+
+  const optsEl = document.getElementById('q-options');
+  optsEl.innerHTML = '';
+  q.opciones.forEach((op, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = '<span class="opt-letter">' + op.letra + '</span>' + op.texto;
+    btn.onclick = () => selectOption(op.pts, btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function selectOption(pts, btn) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  btn.style.pointerEvents = 'none';
+  setTimeout(() => {
+    totalScore += pts;
+    currentQ++;
+    if (currentQ < preguntas.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 420);
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function showResult() {
+  let realmClass, realmName, data, illus;
+  if (totalScore >= 12) {
+    realmClass = 'realm-paraiso';
+    realmName = 'Paraíso';
+    data = pickRandom(paraiso);
+    illus = buildParaisoSVG();
+  } else if (totalScore >= 3) {
+    realmClass = 'realm-purgatorio';
+    realmName = 'Purgatorio';
+    data = pickRandom(purgatorio);
+    illus = buildPurgatorioSVG();
+  } else {
+    realmClass = 'realm-infierno';
+    realmName = 'Infierno';
+    data = pickRandom(infierno);
+    illus = buildInfernoSVG();
+  }
+
+  const realm = document.getElementById('res-realm');
+  realm.textContent = realmName;
+  realm.className = 'result-realm ' + realmClass;
+
+  document.getElementById('res-place').textContent = '✦ ' + data.lugar + ' ✦';
+  document.getElementById('res-score').textContent = 'Puntuación: ' + totalScore + ' / 20';
+  document.getElementById('res-desc').innerHTML = data.desc;
+  document.getElementById('res-illus').innerHTML = illus;
+  show('s-resultado');
+}
+
+function buildParaisoSVG() {
+  return `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gp" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9e6"/>
+        <stop offset="100%" stop-color="#daa520" stop-opacity="0.2"/>
+      </radialGradient>
+    </defs>
+    <circle cx="90" cy="90" r="82" fill="url(#gp)" stroke="#b8860b" stroke-width="1"/>
+    <g transform="translate(90,90)">
+      ${[...Array(12)].map((_,i) => {
+        const a = (i/12)*360;
+        const r = 60;
+        const x = Math.cos(a*Math.PI/180)*r;
+        const y = Math.sin(a*Math.PI/180)*r;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${3+Math.random()*4}" fill="#daa520" opacity="${0.5+Math.random()*0.5}"/>`;
+      }).join('')}
+      ${[...Array(8)].map((_,i) => {
+        const a = (i/8)*360;
+        const r = 35;
+        const x = Math.cos(a*Math.PI/180)*r;
+        const y = Math.sin(a*Math.PI/180)*r;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2+Math.random()*3}" fill="#fff3b0" opacity="${0.7+Math.random()*0.3}"/>`;
+      }).join('')}
+    </g>
+    <circle cx="90" cy="90" r="16" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="90" y="95" text-anchor="middle" font-size="18" fill="#b8860b">✦</text>
+    <circle cx="90" cy="90" r="82" fill="none" stroke="#b8860b" stroke-width="0.5" stroke-dasharray="4,4"/>
+  </svg>`;
+}
+
+function buildPurgatorioSVG() {
+  return `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="90" cy="150" rx="60" ry="10" fill="#c8a96e" opacity="0.3"/>
+    ${[...Array(7)].map((_,i) => {
+      const w = 100 - i*12;
+      const h = 18;
+      const y = 130 - i*18;
+      const x = 90 - w/2;
+      const shade = Math.floor(180 + i*10);
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="rgb(${shade},${Math.floor(shade*0.8)},${Math.floor(shade*0.55)})" stroke="#8b6914" stroke-width="0.5"/>`;
+    }).join('')}
+    <polygon points="90,20 80,55 100,55" fill="#b8860b" stroke="#daa520" stroke-width="1"/>
+    <circle cx="90" cy="16" r="7" fill="#fff3b0" stroke="#b8860b" stroke-width="1"/>
+    <text x="90" y="20" text-anchor="middle" font-size="10" fill="#b8860b">✦</text>
+  </svg>`;
+}
+
+function buildInfernoSVG() {
+  return `<svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="gi" cx="50%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#ff4500" stop-opacity="0.15"/>
+        <stop offset="100%" stop-color="#1a0000" stop-opacity="0.05"/>
+      </radialGradient>
+    </defs>
+    <circle cx="90" cy="90" r="82" fill="url(#gi)" stroke="#8b0000" stroke-width="1"/>
+    ${[...Array(9)].map((_,i) => {
+      const r = 8 + i*8;
+      return `<circle cx="90" cy="90" r="${r}" fill="none" stroke="#8b0000" stroke-width="0.5" opacity="${0.2+i*0.08}"/>`;
+    }).join('')}
+    <g transform="translate(90,90)">
+      ${[...Array(5)].map((_,i) => {
+        const x = -20 + i*10;
+        const h = 15 + Math.random()*25;
+        return `<path d="M${x},20 Q${x-4},${-h/2} ${x},${-h} Q${x+4},${-h/2} ${x},20" fill="#c41230" opacity="${0.4+Math.random()*0.4}"/>`;
+      }).join('')}
+    </g>
+    <text x="90" y="98" text-anchor="middle" font-size="22" fill="#8b0000" opacity="0.8">☽</text>
+    <circle cx="90" cy="90" r="82" fill="none" stroke="#8b0000" stroke-width="0.5" stroke-dasharray="3,5"/>
+  </svg>`;
+}
+
+function reiniciar() {
+  currentQ = 0;
+  totalScore = 0;
+  show('s-inicio');
+}
+</script>
